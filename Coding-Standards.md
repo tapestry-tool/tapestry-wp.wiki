@@ -5,6 +5,9 @@
 * Add an empty line between parameters and @return
 * Add TODO functions where appropriate
 
+## Functions:
+* Put the opening braces for functions on their own line
+
 ## Endpoints:
 * Add the comment before `add_action`
 * Put the related function for the `add_action` right below it (without an empty line)
