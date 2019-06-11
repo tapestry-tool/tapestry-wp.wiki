@@ -263,9 +263,3 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries
     }
 }
 ```
-
-
-
----
-[Back to top](#tapestry)
-> Made with &#9829; by [thedevsaddam](https://github.com/thedevsaddam) | Generated at: 2019-06-11 11:34:53 by [docgen](https://github.com/thedevsaddam/docgen)
