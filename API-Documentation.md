@@ -3,21 +3,20 @@
 
 
 
-## Indices
-  * [Get tapestry](#1-get-tapestry)
-  * [Update node permissions](#2-update-node-permissions)
-  * [Update tapestry settings](#3-update-tapestry-settings)
-  * [Add link to tapestry](#4-add-link-to-tapestry)
-  * [Add group to tapestry](#5-add-group-to-tapestry)
-  * [Add node to tapestry](#6-add-node-to-tapestry)
-  * [Create tapestry](#7-create-tapestry)
+## Index
+  * [Get tapestry](#get-tapestry)
+  * [Create tapestry](#create-tapestry)
+  * [Update tapestry settings](#update-tapestry-settings)
+  * [Update node permissions](#update-node-permissions)
+  * [Add link to tapestry](#add-link-to-tapestry)
+  * [Add group to tapestry](#add-group-to-tapestry)
+  * [Add node to tapestry](#add-node-to-tapestry)
 
 
 --------
 
 
-
-### 1. Get tapestry
+### Get tapestry
 
 
 
@@ -31,16 +30,16 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 
 
 
-### 2. Update node permissions
+### Create tapestry
 
 
 
 ***Endpoint:***
 
 ```bash
-Method: PUT
+Method: POST
 Type: RAW
-URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<postId>/nodes/<nodeId>/permissions
+URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries
 ```
 
 
@@ -56,17 +55,20 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 
 ```js        
 {
-	"public": ["read"],
-	"group-111": ["read", "add"],
-	"group-222": ["read", "edit"],
-	"user-333": ["read", "add_submit"],
-	"user-444": ["read", "edit_submit"]
+    "settings": {
+        "tapestrySlug": "tapestry-title",
+        "saveProgressToCookie": false,
+        "zoom": 1,
+        "type": "tapestry",
+        "status": "publish",
+        "title": "Tapestry Title"
+    }
 }
 ```
 
 
 
-### 3. Update tapestry settings
+### Update tapestry settings
 
 
 
@@ -102,7 +104,42 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 
 
 
-### 4. Add link to tapestry
+### Update node permissions
+
+
+
+***Endpoint:***
+
+```bash
+Method: PUT
+Type: RAW
+URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<postId>/nodes/<nodeId>/permissions
+```
+
+
+***Headers:***
+
+| Key | Value | Description |
+| --- | ------|-------------|
+| Content-Type | application/json |  |
+
+
+
+***Body:***
+
+```js        
+{
+	"public": ["read"],
+	"group-111": ["read", "add"],
+	"group-222": ["read", "edit"],
+	"user-333": ["read", "add_submit"],
+	"user-444": ["read", "edit_submit"]
+}
+```
+
+
+
+### Add link to tapestry
 
 
 
@@ -135,7 +172,7 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 
 
 
-### 5. Add group to tapestry
+### Add group to tapestry
 
 
 
@@ -172,7 +209,7 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 
 
 
-### 6. Add node to tapestry
+### Add node to tapestry
 
 
 
@@ -223,44 +260,6 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
     },
     "fx":300,
     "fy":300
-}
-```
-
-
-
-### 7. Create tapestry
-
-
-
-***Endpoint:***
-
-```bash
-Method: POST
-Type: RAW
-URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries
-```
-
-
-***Headers:***
-
-| Key | Value | Description |
-| --- | ------|-------------|
-| Content-Type | application/json |  |
-
-
-
-***Body:***
-
-```js        
-{
-    "settings": {
-        "tapestrySlug": "tapestry-title",
-        "saveProgressToCookie": false,
-        "zoom": 1,
-        "type": "tapestry",
-        "status": "publish",
-        "title": "Tapestry Title"
-    }
 }
 ```
 ---
