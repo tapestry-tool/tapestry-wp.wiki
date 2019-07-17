@@ -3,20 +3,25 @@
 
 
 
-## Index
-  * [Get tapestry](#get-tapestry)
-  * [Create tapestry](#create-tapestry)
-  * [Update tapestry settings](#update-tapestry-settings)
-  * [Update node permissions](#update-node-permissions)
-  * [Add link to tapestry](#add-link-to-tapestry)
-  * [Add group to tapestry](#add-group-to-tapestry)
-  * [Add node to tapestry](#add-node-to-tapestry)
+## Indices
+
+  * [Get tapestry](#1-get-tapestry)
+  * [Update node coordinates](#2-update-node-coordinates)
+  * [Update node type data](#3-update-node-type-data)
+  * [Update node image url](#4-update-node-image-url)
+  * [Update node title](#5-update-node-title)
+  * [Update node permissions](#6-update-node-permissions)
+  * [Update tapestry settings](#7-update-tapestry-settings)
+  * [Update node](#8-update-node)
+  * [Add link to tapestry](#9-add-link-to-tapestry)
+  * [Add group to tapestry](#10-add-group-to-tapestry)
+  * [Add node to tapestry](#11-add-node-to-tapestry)
+  * [Create tapestry](#12-create-tapestry)
 
 
 --------
 
-
-### Get tapestry
+### 1. Get tapestry
 
 
 
@@ -24,22 +29,22 @@
 
 ```bash
 Method: GET
-Type: RAW
-URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<postId>
+Type: 
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}
 ```
 
 
 
-### Create tapestry
+### 2. Update node coordinates
 
 
 
 ***Endpoint:***
 
 ```bash
-Method: POST
+Method: PUT
 Type: RAW
-URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/nodes/{{nodeMetaId}}/coordinates
 ```
 
 
@@ -55,20 +60,14 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries
 
 ```js        
 {
-    "settings": {
-        "tapestrySlug": "tapestry-title",
-        "saveProgressToCookie": false,
-        "zoom": 1,
-        "type": "tapestry",
-        "status": "publish",
-        "title": "Tapestry Title"
-    }
+	"x": 10,
+	"y": 10
 }
 ```
 
 
 
-### Update tapestry settings
+### 3. Update node type data
 
 
 
@@ -77,7 +76,38 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries
 ```bash
 Method: PUT
 Type: RAW
-URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<postId>/settings
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/nodes/{{nodeMetaId}}/typeData
+```
+
+
+***Headers:***
+
+| Key | Value | Description |
+| --- | ------|-------------|
+| Content-Type | application/javascript |  |
+
+
+
+***Body:***
+
+```js        
+{
+	"newData": "newData"
+}
+```
+
+
+
+### 4. Update node image url
+
+
+
+***Endpoint:***
+
+```bash
+Method: PUT
+Type: RAW
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/nodes/{{nodeMetaId}}/imageURL
 ```
 
 
@@ -92,19 +122,12 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 ***Body:***
 
 ```js        
-{
-    "tapestrySlug": "new-tapestry-title",
-    "saveProgressToCookie": false,
-    "zoom": 1,
-    "type": "tapestry",
-    "title": "New Tapestry Title",
-    "status": "publish"
-}
+"New URL"
 ```
 
 
 
-### Update node permissions
+### 5. Update node title
 
 
 
@@ -113,7 +136,36 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 ```bash
 Method: PUT
 Type: RAW
-URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<postId>/nodes/<nodeId>/permissions
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/nodes/{{nodeMetaId}}/title
+```
+
+
+***Headers:***
+
+| Key | Value | Description |
+| --- | ------|-------------|
+| Content-Type | application/json |  |
+
+
+
+***Body:***
+
+```js        
+"New title"
+```
+
+
+
+### 6. Update node permissions
+
+
+
+***Endpoint:***
+
+```bash
+Method: PUT
+Type: RAW
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/nodes/{{nodeMetaId}}/permissions
 ```
 
 
@@ -130,25 +182,23 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 ```js        
 {
 	"public": ["read"],
-	"group-111": ["read", "add"],
-	"group-222": ["read", "edit"],
-	"user-333": ["read", "add_submit"],
-	"user-444": ["read", "edit_submit"]
+	"user-1": ["edit"],
+	"group-1965": ["edit-submit"]
 }
 ```
 
 
 
-### Add link to tapestry
+### 7. Update tapestry settings
 
 
 
 ***Endpoint:***
 
 ```bash
-Method: POST
+Method: PUT
 Type: RAW
-URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<postId>/links
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/settings
 ```
 
 
@@ -164,61 +214,27 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 
 ```js        
 {
-    "source": 1234,
-    "target": 5678
+    "tapestrySlug": "new-settings",
+    "saveProgressToCookie": false,
+    "zoom": 1,
+    "type": "tapestry",
+    "title": "New Settings",
+    "status": "publish"
 }
-
 ```
 
 
 
-### Add group to tapestry
+### 8. Update node
 
 
 
 ***Endpoint:***
 
 ```bash
-Method: POST
+Method: PUT
 Type: RAW
-URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<postId>/groups
-```
-
-
-***Headers:***
-
-| Key | Value | Description |
-| --- | ------|-------------|
-| Content-Type | application/json |  |
-
-
-
-***Body:***
-
-```js        
-{
-	"members": ["userId1", "userId2", "userId3"],
-	"nodes": [{
-		"id": "first local node"
-	}, {
-		"id": "second local node"
-	}],
-	"name": "group 1"
-}
-```
-
-
-
-### Add node to tapestry
-
-
-
-***Endpoint:***
-
-```bash
-Method: POST
-Type: RAW
-URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<postId>/nodes
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/nodes/{{nodeMetaId}}
 ```
 
 
@@ -235,14 +251,13 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
 ```js        
 {
     "type": "tapestry_node",
-    "status": "publish",
     "title": "Tapestry Node",
+    "status": "publish",
     "imageURL": "https://beta.tapestry-tool.com/wp-content/uploads/2018/10/intercultural-understanding-resized.png",
     "mediaType": "video",
     "mediaFormat": "mp4",
+    "unlocked": false,
     "mediaDuration": 232,
-    "typeId": 1,
-    "group": 1,
     "typeData": {
         "progress": [
             {
@@ -258,9 +273,193 @@ URL: http://localhost:8888/tapestry-wp/wp-json/tapestry-tool/v1/tapestries/<post
         "mediaWidth": 360,
         "mediaHeight": 200
     },
-    "fx":300,
-    "fy":300
+    "coordinates": {
+    	"x": 10,
+    	"y": 10
+    },
+    "permissions": {
+        "public": [
+            "read"
+        ]
+    }
 }
 ```
+
+
+
+### 9. Add link to tapestry
+
+
+
+***Endpoint:***
+
+```bash
+Method: POST
+Type: RAW
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/links
+```
+
+
+***Headers:***
+
+| Key | Value | Description |
+| --- | ------|-------------|
+| Content-Type | application/json |  |
+
+
+
+***Body:***
+
+```js        
+{
+    "source": 2382,
+    "target": 2379
+}
+
+```
+
+
+
+### 10. Add group to tapestry
+
+
+
+***Endpoint:***
+
+```bash
+Method: POST
+Type: RAW
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/groups
+```
+
+
+***Headers:***
+
+| Key | Value | Description |
+| --- | ------|-------------|
+| Content-Type | application/json |  |
+
+
+
+***Body:***
+
+```js        
+{
+    "nodes": [
+        {
+            "id": "my first local node"
+        },
+        {
+            "id": "my second local node"
+        }
+    ],
+    "members": [
+        1
+    ],
+    "name": "group bla bla",
+    "type": "tapestry_group"
+}
+```
+
+
+
+### 11. Add node to tapestry
+
+
+
+***Endpoint:***
+
+```bash
+Method: POST
+Type: RAW
+URL: {{baseURL}}/tapestry-tool/v1/tapestries/{{tapestryPostId}}/nodes
+```
+
+
+***Headers:***
+
+| Key | Value | Description |
+| --- | ------|-------------|
+| Content-Type | application/json |  |
+
+
+
+***Body:***
+
+```js        
+{
+    "type": "tapestry_node",
+    "title": "Tapestry Node",
+    "status": "publish",
+    "imageURL": "https://beta.tapestry-tool.com/wp-content/uploads/2018/10/intercultural-understanding-resized.png",
+    "mediaType": "video",
+    "mediaFormat": "mp4",
+    "unlocked": false,
+    "mediaDuration": 232,
+    "typeData": {
+        "progress": [
+            {
+                "group": "viewed",
+                "value": 0
+            },
+            {
+                "group": "unviewed",
+                "value": 1
+            }
+        ],
+        "mediaURL": "https://tapestry-vid.sfo2.cdn.digitaloceanspaces.com/ICUS/MAIN.mp4",
+        "mediaWidth": 360,
+        "mediaHeight": 200
+    },
+    "coordinates": {
+    	"x": 10,
+    	"y": 10
+    },
+    "permissions": {
+        "public": [
+            "read"
+        ]
+    }
+}
+```
+
+
+
+### 12. Create tapestry
+
+
+
+***Endpoint:***
+
+```bash
+Method: POST
+Type: RAW
+URL: {{baseURL}}/tapestry-tool/v1/tapestries
+```
+
+
+***Headers:***
+
+| Key | Value | Description |
+| --- | ------|-------------|
+| Content-Type | application/json |  |
+| X-WP-Nonce | 9ae661ab08 |  |
+
+
+
+***Body:***
+
+```js        
+{
+    "settings": {
+        "tapestrySlug": "tapestry-title",
+        "status": "publish",
+        "title": "Tapestry Title"
+    }
+}
+```
+
+
+
 ---
 [Back to top](#tapestry)
