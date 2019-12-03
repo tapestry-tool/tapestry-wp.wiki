@@ -28,7 +28,8 @@ This is a step-by-step guide on installing a local dev environment for working o
 
 14. Now we need to get Tapestry installed as a plugin. Navigate to your original Wordpress folder then go to `wp-content/plugins`.
 15. Clone the tapestry-wp repo into this folder.
-16. Go back to the Wordpress site and login to your dashboard. Navigate to Plugins and if Tapestry was installed correctly, it should appear there. Click activate to activate the plugin.
-17. If everything works correctly, you should see 'Tapestries' as a tab on the sidebar.
+16. Go into templates/vue directory in the tapestry plugin folder and follow the instructions in the README file there
+17. Go back to the Wordpress site and login to your dashboard. Navigate to Plugins and if Tapestry was installed correctly, it should appear there. Click activate to activate the plugin.
+18. If everything works correctly, you should see 'Tapestries' as a tab on the sidebar.
 
 Once you're done, you're all set to go!
