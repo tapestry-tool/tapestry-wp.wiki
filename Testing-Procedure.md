@@ -24,10 +24,11 @@ For all the features, please have your developer console open and ensure no erro
 - [ ] Should be able to add multiple child nodes
 - [ ] Newly added and existing nodes must be draggable and viewable
 - [ ] Should be able to delete a leaf node (only 1 link) without causing issues to the tapestry
+- [ ] Should be able to delete a link if the nodes it's connected to all have at least one other link attached to them
 ### Node Content
-- [ ] Should be able to edit content fields and see the changes applied
+- [ ] Should be able to edit content fields (for different types) and see the changes applied
 ### Node Appearance
-- [ ] Should add a thumbnail if a thumbnail url is passed
+- [ ] Should show a thumbnail if a thumbnail url is passed
 - [ ] Should hide node title/progress bar/media button if their respective inputs are checked
 ### Node Permissions
 - [ ] Should hide node and associated links if user does not have read access
