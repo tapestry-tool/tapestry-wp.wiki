@@ -1,4 +1,4 @@
-This is a step-by-step guide on installing a local dev environment for working on Tapestry.
+This is a step-by-step guide on installing a local dev environment on a Mac OS machine for working on Tapestry. If you have a non-Mac O/S, please adjust your installation (e.g. WAMP or LAMP instead of MAMP or install piece by piece, etc.)
 
 > Here I am using MAMP v5.5 and Wordpress v.5.2.2.
 
