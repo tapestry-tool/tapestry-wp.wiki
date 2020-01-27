@@ -82,4 +82,8 @@ mkdir uploads
 chmod 777 uploads
 ```
 9. Enter the API keys on the Plugins menu
- 
+
+### General Debugging Tips
+1. If a change doesn't appear to be having an effect, make sure you've restarted all related services with `systemctl`. Sometimes the `restart` command doesn't work as intended, and you should try `systemctl stop` and `systemctl start`
+2. There are well documented issues with Apache and permissions, I recommend reading this [StackOverflow post](https://askubuntu.com/questions/767504/permissions-problems-with-var-www-html-and-my-own-home-directory-for-a-website) for reference if you run into any such issues
+3. There are alternatives for a lot of the technologies used and listed here, such as a number of good mySQL replacements, FTP packages and PHP workarounds for Apache. If one technology is posing a lot of issues, reach the Arch wiki for suitable replacements and try that. 
