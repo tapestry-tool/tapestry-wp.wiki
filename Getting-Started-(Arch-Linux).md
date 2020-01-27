@@ -60,7 +60,7 @@ Password: wordpresspass
 6. Follow remaining instructions to setup Wordpress as usual 
 7. After Wordpress is setup, we should increase the file upload size limit in default PHP. Edit the following lines in your `php.ini`:
 `upload_max_filesize = 512M ` and `post_max_size = 128M`
-8. The last Wordpress setting that requires a change is the Post URL scheme. To change this and allow us to browse to posts, we need to create a `.htaccess' file in the `wordpress` directory and give it the proper permissions such that the wp-admin settings panel can make changes to it. Navigate to `/srv/http/wordpress/` and enter
+8. The last Wordpress setting that requires a change is the Post URL scheme. To change this and allow us to browse to posts, we need to create a `.htaccess` file in the `wordpress` directory and give it the proper permissions such that the wp-admin settings panel can make changes to it. Navigate to `/srv/http/wordpress/` and enter
 ```
 touch .htaccess
 chmod 777 .htaccess
