@@ -60,6 +60,12 @@ Password: wordpresspass
 6. Follow remaining instructions to setup Wordpress as usual 
 7. After Wordpress is setup, we should increase the file upload size limit in default PHP. Edit the following lines in your `php.ini`:
 `upload_max_filesize = 512M ` and `post_max_size = 128M`
+8. The last Wordpress setting that requires a change is the Post URL scheme. To change this and allow us to browse to posts, we need to create a `.htaccess' file in the `wordpress` directory and give it the proper permissions such that the wp-admin settings panel can make changes to it. Navigate to `/srv/http/wordpress/` and enter
+```
+touch .htaccess
+chmod 777 .htaccess
+```
+9. Go to the Wordpress admin dashboard, go to Settings > Hyperlinks and pick the "plain" option, then save
 
 ### proFTPd
 proFTPd allows the use of FTP to connect to your locally hosted fileserver, aka your computer. Wordpress uses this to make file modifications to its own directory. [Reference](https://aur.archlinux.org/packages/proftpd/)
