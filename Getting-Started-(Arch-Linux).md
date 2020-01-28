@@ -88,6 +88,7 @@ touch .htaccess
 chmod 664 .htaccess
 ```
 11. Enable the `mod_rewrite` module in your Apache httpd.conf by uncommenting the line `LoadModule rewrite_module modules/mod_rewrite.so`
+12. Allow url override by the .htaccess file by replacing all instances of `AllowOverride none` with `AllowOverride all`, all default instances are within `<Directory /> ... </ Directory>` tags
 12. Go to the Wordpress admin dashboard, go to Settings > Hyperlinks and pick the "postname" option, then save
 
 ### General Debugging Tips
