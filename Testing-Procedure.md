@@ -31,7 +31,7 @@ For all the features, please have your developer console open and ensure no erro
 - Newly added and existing nodes must be draggable and viewable
 - Should be able to create new link between any two nodes
 - Should be able to delete a leaf node
-- Should not be able to delete a branch node and separate into two tapestries
+- Should not be able to delete a node that has more than one link
 - Should be able to delete a link if the nodes have at least one other link attached to them
 #### Node Content
 - Should be able to add a Text node and verify text content matches on user side
