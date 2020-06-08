@@ -28,8 +28,8 @@ We use a number of WordPress plugins to extend functionality of the Tapestry app
     | - /akismet
     | - /gf-image-choices
     | - /gravityforms
-    | - /tapestry-wp
     | - /h5p
+    | - /tapestry-wp
     | - hello.php
     | - index.php
     ```
