@@ -30,7 +30,7 @@ This is a step-by-step guide on installing a local dev environment on a Mac OS m
 15. Clone the tapestry-wp repo into this folder.
 16. Go into templates/vue directory in the tapestry plugin folder and follow the instructions in the README file there
 17. Go back to the Wordpress site and login to your dashboard. Navigate to Plugins and if Tapestry was installed correctly, it should appear there. Click activate to activate the plugin.
-18. In the Wordpress admin dashboard, go to Settings > Hyperlinks and pick the "postname" option, then save (this is required for now - we may be able to fix it in the future to be more flexible)
+18. In the Wordpress admin dashboard, go to Settings > Permalinks and pick the "postname" option, then save (this is required for now - we may be able to fix it in the future to be more flexible)
 19. If everything works correctly, you should see 'Tapestries' as a tab on the sidebar.
 
 Once you're done, you're all set to go!
