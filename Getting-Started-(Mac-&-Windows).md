@@ -33,4 +33,22 @@ This is a step-by-step guide on installing a local dev environment on a Mac OS m
 18. In the Wordpress admin dashboard, go to Settings > Permalinks and pick the "postname" option, then save (this is required for now - we may be able to fix it in the future to be more flexible)
 19. If everything works correctly, you should see 'Tapestries' as a tab on the sidebar.
 
+ #### Plugins
+We use a number of WordPress plugins to extend functionality of the Tapestry app. 
+ 1. WordPress by default installs two plugins: Hello Dolly and Akismet Anti-Spam. We can ignore these.
+ 2. H5P is a publicly available plugin, and can be downloaded on the WordPress site [here](https://wordpress.org/plugins/h5p/). Unzip the folder and place it into the `plugins` directory, which is where tapestry-wp was installed.
+ 3. Both Gravity Forms and Gravity Forms Image Choices zip files can be found in the pinned post on #dev slack channel. Same with H5P, unzip and place the plugin folders in the `plugin` directory. 
+ When all plugins are installed and the WordPress container has been run, our `plugins` folder should look like:
+
+    ```
+    - /plugins
+    | - /akismet
+    | - /gf-image-choices
+    | - /gravityforms
+    | - /h5p
+    | - /tapestry-wp
+    | - hello.php
+    | - index.php
+    ```
+
 Once you're done, you're all set to go!
