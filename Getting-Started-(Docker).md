@@ -5,8 +5,8 @@ This is a step by step guide for running the Tapestry local development environm
  2. Clone the `tapestry-wp` repository into the currently empty plugins directory. Path should look like:
 
     ```
-    - plugins
-    | - tapestry-wp
+    - /plugins
+    | - /tapestry-wp
     ```
  3. Download and install [Docker](https://docs.docker.com/get-docker/) for your OS.
  4. Build the required `wp-config.php` file inside `tapestry-wp/docker`. Copy and rename the `wp-config-sample.php` to `wp-config.php`. The only changes that need to be made from the sample is generation of the secret keys. There are instructions to do so in the file.
@@ -17,11 +17,23 @@ This is a step by step guide for running the Tapestry local development environm
  9. Go to Plugins on the Admin Dashboard and Activate Tapestry. You can now create Tapestries from the Admin dashboard.
 
  #### Plugins
-We use a number of WordPress plugins to extend functionality of the Tapestry app. We'll now need to install those plugins on our local environment.
- 1. WordPress comes default with 2 plugins: Akismet Anti-Spam and Hello Dolly greetings. You can remove these on the WordPress dashboard by pressing deactivate, then delete.
- 2. H5P can be installed by following the graphical guide on their website [here](https://h5p.org/documentation/setup/wordpress).
- 3. Gravity Forms comes as a .zip file, and can be installed on the WordPress admin dashboard by going to Plugins > Add New and pushing the Upload Plugin button at the top. There is a video demonstrating this installation on the Gravity Forms page [here](https://www.gravityforms.com/get-started-with-gravity-forms-first-step/). The Gravity Forms .zip and license key is pinned the #dev Slack channel.
- 3. Gravity Forms Image Choices is installed the same way as Gravity Forms. Documentation is [here](https://jetsloth.com/support/gravity-forms-image-choices/getting-started/). Like Gravity Forms, the .zip file and license key is pinned in the #dev Slack channel.
+We use a number of WordPress plugins to extend functionality of the Tapestry app. Because of Docker's bind-mount permissions being wonky, we'll have to manually install these to our plugins folder by downloading and unzipping files into the directory we made above (where `tapestry-wp` currently lives)
+ 1. WordPress by default installs two plugins: Hello Dolly and Akismet Anti-Spam. We can ignore these.
+ 2. H5P is a publicly available plugin, and can be downloaded on the WordPress site [here](https://wordpress.org/plugins/h5p/). Unzip the folder and place it into the `plugins` directory.
+ 3. Both Gravity Forms and Gravity Forms Image Choices zip files can be found in the pinned post on #dev slack channel. Same with H5P, unzip and place the plugin folders in the `plugin` directory. 
+ When all plugins are installed and the WordPress container has been run, our `plugins` folder should look like:
+
+    ```
+    - /plugins
+    | - /akismet
+    | - /gf-image-choices
+    | - /gravityforms
+    | - /tapestry-wp
+    | - /h5p
+    | - hello.php
+    | - index.php
+    ```
+If this is the case, you're ready to start developing Tapestry!
 
  ## Docker Usage
 Activate these commands from inside the `docker` folder.
