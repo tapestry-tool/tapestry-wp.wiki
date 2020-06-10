@@ -35,6 +35,16 @@ We use a number of WordPress plugins to extend functionality of the Tapestry app
     ```
 If this is the case, you're ready to start developing Tapestry!
 
+ #### Getting External Links to Work
+It's strongly recommended you complete this to get link previews working for the "External Link" content type. To do this, you will need to get an API key for LinkPreview and set a config variable first by following these instructions:
+
+1. Navigate to linkpreview.net and sign up to get an API Key
+1. Once logged in, press "Generate new access key" on the top right corner and copy the key
+1. In this directory (vue), make a copy of the config-sample.js file and rename it to config.js (if it doesn't exist yet)
+1. Open the config.js file and paste the API key as the value of the LINK_PREVIEW_API_KEY variable
+
+If you complete these steps before running npm run build, you will have link previews working
+
  ## Docker Usage
 Activate these commands from inside the `docker` folder.
 
