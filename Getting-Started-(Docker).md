@@ -9,7 +9,7 @@ This is a step by step guide for running the Tapestry local development environm
     | - /tapestry-wp
     ```
  3. Download and install [Docker](https://docs.docker.com/get-docker/) for your OS.
- 4. Build the required `wp-config.php` file inside `tapestry-wp/docker`. Copy and rename the `wp-config-sample.php` to `wp-config.php`. The only changes that need to be made from the sample is generation of the secret keys. There are instructions to do so in the file.
+ 4. Inside the `tapestry-wp/docker` directory, copy `wp-config-sample.php` and rename the copy as `wp-config.php`. Follow the instructions in this file on lines 43-45 to generate the necessary secret keys.
  5. Navigate to `plugins/tapestry-wp/docker` and start the stack with `docker-compose up`. The first build process should take a while (~5 min) but following builds will be quicker. You'll know that the build process is complete when the output becomes colored (after the build is complete, the containers all output to the same console)
  6. Open `localhost:8000` in your browser. You should be greeted with a WordPress setup page.
  7. Follow the WordPress setup instructions with a simple, memorable username and password. I use `root` and `root`.
