@@ -53,9 +53,9 @@ Deletes tapestry with given title from WordPress
 #### Get Tapestry Dataset
 Returns the tapestry's dataset in JSON format
 ```
-	METHOD: GET
-	URL: /tapestries/<tapestry-post-id>
-	RESPONSE: {
+	method: GET
+	url: /tapestries/<tapestry-post-id>
+	response: {
 		nodes: Array of Objects, 
 		groups: Array of Objects,
 		linkes: Array of Objects,
