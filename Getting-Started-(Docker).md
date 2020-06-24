@@ -45,6 +45,10 @@ It's strongly recommended you complete this to get link previews working for the
 
 If you complete these steps before running npm run build, you will have link previews working
 
+ #### Checking the WordPress Debug File
+1. In VS Code, click the Docker tab at the left side of the window. Under the "CONTAINERS" header, right-click "docker_wordpress" and select "attach shell" from the dropdown menu.
+2. In the Terminal, navigate to the "wp-content" directory and then type "tail debug.log".
+
  ## Docker Usage
 Activate these commands from inside the `docker` folder.
 
