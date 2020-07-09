@@ -2,11 +2,23 @@
 
 ## Setup
 
-All of the necessary configs are already in the `master` branch.
+### JS and Vue Files
+
+For linting JavaScript files, all of the necessary configs are already in the `master` branch.
 
 Once cloned, restart VSCode and a "recommended extensions" pop-up should appear in the lower left corner. Click on install extensions, then reload.
 
 Now every time you save a file VSCode will attempt to fix any styling/linter issues.
+
+### PHP Files
+
+For PHP files, you must download and install [php-cs-fixer](https://cs.symfony.com/). The easiest way to do this is through [Homebrew](https://brew.sh/) if you have it installed. Simply run:
+
+`brew install php-cs-fixer`
+
+Alternatively follow the instructions on [this page](https://cs.symfony.com/#globally-manual) to have `php-cs-fixer` available as a CLI globally. Once installed, `php-cs-fixer` will automatically run every time a commit is made.
+
+You can also run `php-cs-fixer` manually using the `fix` command as follows: `php-cs-fixer fix /path/to/file`.
 
 ## Rules
 
