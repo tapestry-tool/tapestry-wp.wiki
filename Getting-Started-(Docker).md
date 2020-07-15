@@ -51,6 +51,7 @@ If you complete these steps before running npm run build, you will have link pre
 
  ## Docker Usage
 Activate these commands from inside the `docker` folder.
+If you are using Git Bash on Windows, make sure to prefix all of these commands with `winpty`
 
 `docker-compose up`
 Runs the stack, as defined in the `docker-compose.yml` file. The stack will build, then stream the container output into your terminal. Containers should be taken down with the proper command `docker-compose down` (See below)
