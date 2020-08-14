@@ -97,5 +97,7 @@ e2e:
       - DISPLAY=host.docker.internal:0.0
     network_mode: host
 ```
+I do not recommend committing the docker-compose file with this line, as it will break Cypress for anyone without an X server running, and will not fail gracefully. 
+
  4. Run the test-runner with:
    `docker exec e2e cypress open --project /e2e`
