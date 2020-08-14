@@ -78,3 +78,24 @@ Runs the stack in detached mode, aka, no container output. Use on production, or
 `docker system prune` Removes all shutdown images and all downloaded images. This will force a reset, including requiring docker to rebuild the images our containers are based on.
 
 `docker system prune --volumes` Removes all shutdown images, all downloaded images and all saved volumes. This is as close as possible to a true reset, and will wipe databases as well as all container info. Best saved for a worst case scenario. 
+
+ ## Cypress and Docker 
+After we merge the appropriate PR (#509), Cypress will run in a standalone Docker container and will interact with our app from an external POV. When this is setup, use the following command to run the Cypress test suite:
+
+ `docker exec e2e cypress run --headless -b chrome`
+
+There also may come a time when we wish to run the Cypress graphical test runner. This is a mildly complicated process because the app is running on Linux inside of its container and that Linux instance does not have direct access to the program (display server) that renders information on your host machine's screen. The following instructions are for Windows, but the same principal could be adapted for OSX, albeit you will need a different X server application. There is more background information on the whole interaction [here](https://gist.github.com/x-yuri/645258bc55023ed0392d4b2559113121).
+
+Steps for Windows:
+ 1. Download an X server. I used [VcXsrv](https://sourceforge.net/projects/vcxsrv/). When you download and install, launch `Xlaunch.exe` to configure the application. Follow the setup instructions [here](https://dev.to/darksmile92/run-gui-app-in-linux-docker-container-on-windows-host-4kde)
+ 2. Ensure the `e2e` container is using the host networking in order to easily communicate with the X server. Check that the line `network_mode: host` is in the `docker-compose` file. 
+ 3. Add the `DISPLAY=host.docker.internal:0.0` env variable to the `e2e` container in the `docker-compose` file. There is already an environment variable being passed to the container in the form of the `baseUrl`. Add the word `DISPLAY` on a line under it, so the file ends up having:
+```
+e2e:
+    environment:
+      - CYPRESS_baseUrl=http://localhost:8000
+      - DISPLAY=host.docker.internal:0.0
+    network_mode: host
+```
+ 4. Run the test-runner with:
+   `docker exec e2e cypress open --project /e2e`
