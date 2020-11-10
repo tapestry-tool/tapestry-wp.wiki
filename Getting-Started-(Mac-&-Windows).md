@@ -12,6 +12,16 @@ This is a step-by-step guide on installing a local dev environment on a Mac OS m
 6. Go to File > Preferences and set the root folder to your Wordpress folder from earlier.
 7. Click on start servers. The MAMP starter website should open in your browser. If it does not, navigate to `‌http://localhost:8888/MAMP/?language=English`.
 
+#### Configure video upload settings in WAMP ####
+You might encounter a 403 video upload error in the Tapestry app once you have finished setting up. However, you can address it here and now:
+* Go back to where you downloaded the ```wamp``` or ```wamp64``` folder (typically would be in your Local Disk C:/ drive).
+* Go to wamp/bin/php/php<version>/php.ini (should be a Configuration settings filetype). 
+* Open this file make the following edits:
+  * ```post_max_size=0```
+  * ```upload_max_filesize=512M```
+
+If the PHP file asks you to edit a different file: i.e, ```wamp/bin/apache/apache2.x.y/bin/php.ini```, make the changes in that file instead. 
+
 ## Database
 
 8. Now we need to setup the local database. Under the MySQL section of the MAMP website, click on the phpMyAdmin link.
