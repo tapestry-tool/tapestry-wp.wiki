@@ -96,12 +96,5 @@ chmod 664 .htaccess
 2. There are well documented issues with Apache and permissions, I recommend reading this [StackOverflow post](https://askubuntu.com/questions/767504/permissions-problems-with-var-www-html-and-my-own-home-directory-for-a-website) for reference if you run into any such issues
 3. There are alternatives for a lot of the technologies used and listed here, such as a number of good mySQL replacements, FTP packages and PHP workarounds for Apache. If one technology is posing a lot of issues, reach the Arch wiki for suitable replacements and try that. 
 
-### Getting External Links to Work
-It's strongly recommended you complete this to get link previews working for the "External Link" content type. To do this, you will need to get an API key for LinkPreview and set a config variable first by following these instructions:
-
-1. Navigate to linkpreview.net and sign up to get an API Key
-1. Once logged in, press "Generate new access key" on the top right corner and copy the key
-1. In this directory (vue), make a copy of the config-sample.js file and rename it to config.js (if it doesn't exist yet)
-1. Open the config.js file and paste the API key as the value of the LINK_PREVIEW_API_KEY variable
-
-If you complete these steps before running npm run build, you will have link previews working
+### External Links Setup
+Follow the steps [here](https://github.com/wynnset/tapestry-wp/blob/183a0c361de42c015b117e44e05546b001c15084/README.md#getting-external-links-to-work).
