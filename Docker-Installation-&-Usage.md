@@ -1,5 +1,11 @@
 Docker can be used to encapsulate and simplify our dependency structure and speed up the process of running the WordPress instance. It is theoretically suitable for both development and production environments.
 
+## ⚠️ Important Notes on using Docker ⚠️
+
+***Note on Docker: By default, Docker containers only accepts internet traffic from the host machine.*** This means any LAN devices cannot access the tapestry website hosted using Docker without additional setup. This may limit your ability to test tapestry using other devices (mobile devices connected to LAN).
+
+In addition, Docker outputs PHP error logs to `docker.stderr` by default. Meaning you can only view PHP error logs by viewing the docker container logs. **This behaviour is hardcoded by Docker, and it can make debugging the PHP backend tricky as the PHP prints will not be visible.** You can view the docker container logs (and the PHP errors) by doing `docker logs -f [CONTAINER_ID]` while the container is running. Learn more about this workaround [by clicking here](https://carlosguzman.dev/how-to-see-the-error-logs-in-wordpress-with-docker-in-linux/).
+
 ## Basic Setup Steps
 1. Make sure you have [installed Docker](https://docs.docker.com/get-docker/) for your host system, and cloned the branch of this repository you want to run. **Note**: the following steps assume that your system has a standard version of the **make** command installed, but the provided `Makefile` simply provides convenient aliases to standard shell commands, so these can be easily adapted if you do wish to use **make**.
 2. In the root of the repository, run
