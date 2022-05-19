@@ -12,6 +12,9 @@ This is a step-by-step guide on installing a local dev environment on a Mac OS m
 6. Go to File > Preferences and set the root folder to your Wordpress folder from earlier.
 7. Click on start servers. The MAMP starter website should open in your browser. If it does not, navigate to `‌http://localhost:8888/MAMP/?language=English`.
 
+#### Turning off PHP caching in MAMP
+To make your changes to PHP files take effect immediately during development, remember to disable caching. To do this in in MAMP, go to MAMP > Preferences > General and ensure you set the PHP-Cache option to "off".
+
 #### Configure video upload settings in WAMP ####
 You might encounter a 403 video upload error in the Tapestry app once you have finished setting up. However, you can address it here and now:
 * Go back to where you downloaded the ```wamp``` or ```wamp64``` folder (typically would be in your Local Disk C:/ drive).
